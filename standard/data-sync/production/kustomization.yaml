@@ -1,0 +1,24 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - base.yaml
+
+patches:
+  - target:
+      kind: Deployment
+      name: data-sync
+    patch: |-
+      - op: add
+        path: /spec/template/spec/topologySpreadConstraints
+        value:
+          - maxSkew: 1
+            topologyKey: topology.kubernetes.io/zone
+            whenUnsatisfiable: DoNotSchedule
+            labelSelector:
+              matchLabels:
+                app.kubernetes.io/name: data-sync
+      - op: add
+        path: /spec/template/metadata/annotations
+        value:
+          SECRET_CHECKSUM: "placeholder"

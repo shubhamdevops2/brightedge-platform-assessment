@@ -1,0 +1,19 @@
+[Unit]
+Description=data-sync FastAPI service
+After=network.target
+
+[Service]
+User=data-sync
+WorkingDirectory={{ data_sync_install_dir }}
+ExecStart={{ data_sync_venv_dir }}/bin/uvicorn main:app --host 0.0.0.0 --port 8080 --workers {{ data_sync_workers }}
+Restart=always
+RestartSec=5
+
+Environment=APP_ENV={{ data_sync_app_env }}
+Environment=REDIS_HOST={{ data_sync_redis_host }}
+Environment=LOG_LEVEL={{ data_sync_log_level }}
+Environment=REDIS_PORT=6379
+Environment=MAX_CONNECTIONS={{ data_sync_max_connections }}
+
+[Install]
+WantedBy=multi-user.target

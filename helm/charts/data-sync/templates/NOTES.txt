@@ -1,0 +1,12 @@
+Thank you for installing {{ .Chart.Name }}!
+
+Your application is running on port 8080.
+
+To access the service:
+  kubectl port-forward svc/{{ include "data-sync.fullname" . }} 8080:8080
+
+Health check:
+  curl http://localhost:8080/health
+
+Metrics:
+  curl http://localhost:8080/metrics

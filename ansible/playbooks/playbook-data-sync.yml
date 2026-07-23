@@ -1,0 +1,5 @@
+- name: Deploy data-sync service
+  hosts: service
+  become: yes
+  roles:
+    - be-data-sync

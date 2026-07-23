@@ -1,0 +1,69 @@
+- name: Create data-sync system user
+  ansible.builtin.user:
+    name: data-sync
+    system: true
+    shell: /sbin/nologin
+    home: "{{ data_sync_install_dir }}"
+  tags: install
+  when: be_role == 'service'
+
+- name: Create install directory
+  ansible.builtin.file:
+    path: "{{ data_sync_install_dir }}"
+    state: directory
+    owner: data-sync
+    group: data-sync
+    mode: '0755'
+  tags: install
+  when: be_role == 'service'
+
+- name: Install Python 3.9 and pip
+  ansible.builtin.yum:
+    name:
+      - python39
+      - python39-pip
+    state: present
+  tags: install
+  when: be_role == 'service'
+
+- name: Clone or update data-sync repo
+  ansible.builtin.git:
+    repo: "{{ data_sync_repo_url }}"
+    dest: "{{ data_sync_install_dir }}"
+    update: true
+    version: "{{ data_sync_version }}"
+  tags: install
+  when: be_role == 'service'
+
+- name: Install Python dependencies in virtualenv
+  ansible.builtin.pip:
+    requirements: "{{ data_sync_install_dir }}/requirements.txt"
+    virtualenv: "{{ data_sync_venv_dir }}"
+    virtualenv_command: python3.9 -m venv
+  tags: install
+  when: be_role == 'service'
+
+- name: Deploy systemd unit file
+  ansible.builtin.template:
+    src: data-sync.service.j2
+    dest: /etc/systemd/system/data-sync.service
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart data-sync
+  tags: deploy
+  when: be_role == 'service'
+
+- name: Reload systemd daemon
+  ansible.builtin.systemd:
+    daemon_reload: true
+  tags: deploy
+  when: be_role == 'service'
+
+- name: Enable and start data-sync service
+  ansible.builtin.systemd:
+    name: data-sync
+    enabled: true
+    state: started
+  tags: deploy
+  when: be_role == 'service'

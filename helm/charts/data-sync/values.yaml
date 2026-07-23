@@ -1,0 +1,35 @@
+replicaCount: 1
+
+image:
+  repository: tiangolo/uvicorn-gunicorn-fastapi
+  tag: python3.11
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8080
+
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 70
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
+
+config:
+  appEnv: staging
+  redisHost: redis-master.data-sync.svc.cluster.local
+  redisPort: "6379"
+  logLevel: DEBUG
+  workers: "4"
+  maxConnections: "100"
+
+secret:
+  redisPassword: ""

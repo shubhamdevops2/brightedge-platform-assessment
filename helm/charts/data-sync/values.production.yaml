@@ -1,0 +1,24 @@
+autoscaling:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 20
+  targetCPUUtilizationPercentage: 70
+
+resources:
+  requests:
+    cpu: 500m
+    memory: 512Mi
+  limits:
+    cpu: 1000m
+    memory: 1Gi
+
+config:
+  appEnv: production
+  redisHost: redis-master.production.svc.cluster.local
+  redisPort: "6379"
+  logLevel: INFO
+  workers: "4"
+  maxConnections: "100"
+
+secret:
+  redisPassword: ""

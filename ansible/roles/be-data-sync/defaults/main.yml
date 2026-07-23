@@ -1,0 +1,9 @@
+data_sync_app_env: staging
+data_sync_redis_host: redis-master.staging.svc.cluster.local
+data_sync_log_level: INFO
+data_sync_workers: 4
+data_sync_max_connections: 100
+data_sync_repo_url: https://github.com/brightedge/data-sync.git
+data_sync_install_dir: /srv/data-sync
+data_sync_venv_dir: /srv/data-sync/venv
+data_sync_version: main

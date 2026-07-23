@@ -1,0 +1,12 @@
+replicaCount: 2
+
+config:
+  appEnv: staging
+  redisHost: redis-master.staging.svc.cluster.local
+  redisPort: "6379"
+  logLevel: INFO
+  workers: "4"
+  maxConnections: "100"
+
+secret:
+  redisPassword: ""
